@@ -15,6 +15,7 @@ use App\Models\GlobalService;
 use App\Models\Ladger;
 use App\Models\LoadMoneyRequest;
 use App\Models\Maintenance;
+use App\Models\SeamlessUpiCollection;
 use App\Models\OauthUser;
 use App\Models\PayinApiDocumentation;
 use App\Models\PaymentMode;
@@ -2242,9 +2243,10 @@ class AdminController extends Controller
 
     public function downloadSlip($id)
     {
-        $payment = UpiCollection::findOrFail($id);
+        $payment = SeamlessUpiCollection::findOrFail($id);
         $pdf = Pdf::loadView('UpiServices.upiCollection-payment-slip', compact('payment'));
         return $pdf->download('payment-slip-' . $payment->id . '.pdf');
+        // dd($id);
     }
 
     public function markAsPaidSetupCost(Request $request)
