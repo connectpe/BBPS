@@ -19,7 +19,7 @@
                     <div class="row g-3 align-items-end">
                         <div class="col-md-3">
                             <label class="form-label">User</label>
-                            <select id="filterUser" class="form-control">
+                            <select id="filterUser" class="form-control form-select2">
                                 <option value="">All Users</option>
                                 @foreach ($users as $user)
                                     <option value="{{ $user->id }}">{{ $user->name }} {{ $user->email }}</option>
